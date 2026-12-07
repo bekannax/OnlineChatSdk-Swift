@@ -256,12 +256,12 @@ open class ChatController: UIViewController, WKNavigationDelegate, WKScriptMessa
               let keyboardFrame = userInfo[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
               let duration = userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double else { return }
         
-        if keyboardFrame.origin.y <= 0 || view.bounds.height == keyboardFrame.origin.y {
+        if keyboardFrame.origin.y <= 0 { //  || view.bounds.height == keyboardFrame.origin.y
             return
         }
         
         let keyboardHeight = view.bounds.height - keyboardFrame.origin.y
-//        print("isResizeByKeyboard :: keyboardWillChangeFrame :: \(view.bounds.height) - \(keyboardFrame.origin.y) = \(keyboardHeight)")
+        print("isResizeByKeyboard :: keyboardWillChangeFrame :: \(view.bounds.height) - \(keyboardFrame.origin.y) = \(keyboardHeight)")
         UIView.animate(withDuration: duration) {
             if keyboardHeight > 0 {
                 self.webViewBottomConstraint.constant = -keyboardHeight
