@@ -201,6 +201,7 @@ open class ChatController: UIViewController, WKNavigationDelegate, WKScriptMessa
             chatView = WKWebView(frame: frame, configuration: config)
             view = chatView
         } else {
+//            print("isResizeByKeyboard - initialization")
             view = UIView()
             chatView = WKWebView(frame: .zero, configuration: config)
             chatView.translatesAutoresizingMaskIntoConstraints = false
@@ -238,6 +239,7 @@ open class ChatController: UIViewController, WKNavigationDelegate, WKScriptMessa
         if !isResizeByKeyboard() {
             return
         }
+//        print("isResizeByKeyboard - setupKeyboardObservers")
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(keyboardWillChangeFrame(_:)),
@@ -254,7 +256,12 @@ open class ChatController: UIViewController, WKNavigationDelegate, WKScriptMessa
               let keyboardFrame = userInfo[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
               let duration = userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double else { return }
         
+        if keyboardFrame.origin.y <= 0 || view.bounds.height == keyboardFrame.origin.y {
+            return
+        }
+        
         let keyboardHeight = view.bounds.height - keyboardFrame.origin.y
+//        print("isResizeByKeyboard :: keyboardWillChangeFrame :: \(view.bounds.height) - \(keyboardFrame.origin.y) = \(keyboardHeight)")
         UIView.animate(withDuration: duration) {
             if keyboardHeight > 0 {
                 self.webViewBottomConstraint.constant = -keyboardHeight
@@ -450,6 +457,7 @@ open class ChatController: UIViewController, WKNavigationDelegate, WKScriptMessa
         }
         widgetUrl = "https://\(apiDomain)/json/anonymous/online/sdk/\(id)/\(encodeDomain)"
         widgetOrg = "https://\(apiDomain)/json/anonymous/online/sdk/\(id)/"
+        
         var url = URL(string: widgetUrl)
         if url != nil {
             var urlComponents = URLComponents(url: url!, resolvingAgainstBaseURL: false)
